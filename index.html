@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for mysya 🤍</title>
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+  background:black;
+}
+
+/* LOVE JATUH */
+.heart{
+  position:fixed;
+  top:-10px;
+  color:#ff4d6d;
+  font-size:18px;
+  animation:fall linear infinite;
+  opacity:0.7;
+  z-index:0;
+}
+@keyframes fall{to{transform:translateY(110vh);}}
+
+/* MAIN CONTENT PAPER VINTAGE */
+#main{
+  display:none;
+  position:relative;
+  width:100%; min-height:100vh;
+  background:url('paper.jpg') center/cover no-repeat;
+  background-size:cover;
+}
+.overlay{
+  position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.5);
+  z-index:-2;
+}
+
+/* SECTION */
+.section{padding:30px 15px;}
+.type{font-size:18px;white-space:pre-line;line-height:1.6;min-height:120px;}
+.photos img{width:90%; max-width:320px; margin:15px auto; display:block; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.7);}
+.spotify-box{margin:25px auto;width:95%;max-width:350px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.7);}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- INTRO SURAT SIMPLE -->
+<div id="intro" style="background:#222; display:flex; justify-content:center; align-items:center; height:100vh;">
+  <div id="letter" onclick="openLetter()" 
+       style="
+         width:320px; height:420px;
+         background:url('surat.png') center/cover no-repeat;
+         border-radius:10px;
+         box-shadow:0 10px 30px rgba(0,0,0,0.6);
+         display:flex; justify-content:center; align-items:center;
+         cursor:pointer;
+         font-family:'Dancing Script', cursive;
+         font-size:20px;
+         color:#fff;
+         text-shadow:0 1px 3px rgba(0,0,0,0.5);
+       ">
+    klik surat untuk membuka
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+  <!-- LONGTEXT PERTAMA -->
+  <div id="section1" class="section"><div id="text1" class="type"></div></div>
+
+  <!-- FOTO PACAR -->
+  <div id="section2" class="section" style="display:none">
+    <div class="photos">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+      <img src="foto4.jpg">
+      <img src="foto5.jpg">
+    </div>
+  </div>
+
+  <!-- LAGU SPOTIFY -->
+  <div id="section3" class="section" style="display:none">
+    <p>lagu favorit kita dan lagu yang selalu mengingatkan ku padamu</p>
+    <div class="spotify-box">
+      <iframe style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/3g8wJXQRebkJl1fMZzRqdj"
+      width="100%" height="152" frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- UCAPAN VALENTINE -->
+  <div id="section4" class="section"><div id="text2" class="type"></div></div>
+</div>
+
+<script>
+// LOVE JATUH
+for(let i=0;i<15;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=5+Math.random()*8+"s";
+  h.style.fontSize=12+Math.random()*18+"px";
+  document.body.appendChild(h);
+}
+
+// TYPE TEXT DENGAN CALLBACK
+function typeText(el,text,speed=30, callback){
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text[i]; i++;
+      setTimeout(typing,speed);
+    } else if(callback){
+      callback();
+    }
+  }
+  typing();
+}
+
+// SURAT CLICK & URUTAN MUNCUL
+function openLetter(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+
+  let t1=`open letter for mysya falerina ramadhany
+
+aku mencintaimu melebihi musik yang selama ini jadi bahasa jiwaku.
+melebihi lirik-lirik yang biasanya mengerti perasaanku,
+melebihi semua kata yang pernah aku tulis ketika aku tidak tahu
+bagaimana menjelaskan rasa di dadaku.
+
+setiap rasa di hatiku seperti mengalun menjadi lagu,
+dan setiap nada yang terlintas di pikiranku
+selalu berujung pada satu nama yang sama — kamu.
+
+kamu adalah lagu yang tidak pernah ingin aku hentikan,
+lagu yang ingin aku dengar setiap hari,
+dan lagu yang selalu membuat aku merasa pulang.`;
+
+  let t2=`happy valentine, sayangg 🤍
+
+makasih udah hadir di hidup aku.
+makasih udah sabar sama sifat aku,
+sama ego aku, sama overthinking aku,
+dan sama versi aku yang kadang sulit dimengerti.
+
+aku mungkin bukan orang paling sempurna,
+tapi aku janji akan terus belajar jadi orang
+yang layak untuk kamu cintai.
+
+selama kamu mau di samping aku,
+aku mau berjuang.
+selama kamu masih genggam tangan aku,
+aku ga akan lepas.
+
+aku sayang kamu,
+lebih dari yang bisa aku tulis di sini,
+dan mungkin, selamanya.`;
+
+  // urutan muncul
+  typeText(text1,t1,28, ()=>{
+    document.getElementById("section2").style.display="block"; // foto muncul
+    document.getElementById("section3").style.display="block"; // Spotify muncul
+    typeText(text2,t2,28); // ucapan Valentine terakhir
+  });
+}
+</script>
+</body>
+</html>
